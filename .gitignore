@@ -1,0 +1,47 @@
+# ── Generated / temporary files ──────────────────────────────────────────────
+task_v2_text.txt
+test_data_dump.txt
+
+# ── Source PDFs & raw data (keep originals in repo root, ignore generated) ──
+# Task V2.pdf          ← keep the original task PDF tracked
+# Test data.xlsx       ← keep test data tracked
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Environment / Secrets ─────────────────────────────────────────────────────
+.env
+!.env.example
+
+# ── IDE / OS ──────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# ── Results / outputs ─────────────────────────────────────────────────────────
+results.xlsx
+results.json
+*.log
