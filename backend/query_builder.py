@@ -3,9 +3,7 @@ query_builder.py
 ----------------
 Builds smart search queries from a company name and designation.
 
-Responsibilities:
-  - Map short aliases (e.g. "CEO") to full titles (e.g. "Chief Executive Officer")
-  - Generate 2–3 query variations to maximise search coverage
+
 """
 
 from typing import List
@@ -84,19 +82,7 @@ def expand_designation(designation: str) -> str:
 
 def build_queries(company: str, designation: str) -> List[str]:
     """
-    Return a list of 3 diverse search query strings for the given
-    company + designation combination.
-
-    Query strategy
-    --------------
-    1. Short form  : ``"<company> <short_designation>"``
-       – Broad, catches snippets with common abbreviations.
-
-    2. Full title  : ``"<company> <full_designation> site:linkedin.com"``
-       – Targets LinkedIn result snippets which are highly reliable.
-
-    3. Name-hunting: ``"<company> <full_designation> founder OR director OR head"``
-       – Falls back to news / press releases using a broader keyword net.
+    
 
     Parameters
     ----------
@@ -145,7 +131,7 @@ def build_queries(company: str, designation: str) -> List[str]:
 # ---------------------------------------------------------------------------
 # Quick self-test
 # ---------------------------------------------------------------------------
-
+"""
 if __name__ == "__main__":
     test_cases = [
         ("Facebook", "CEO"),
@@ -164,3 +150,4 @@ if __name__ == "__main__":
         print("Queries:")
         for i, q in enumerate(build_queries(company, designation), 1):
             print(f"  {i}. {q}")
+"""

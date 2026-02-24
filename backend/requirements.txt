@@ -1,0 +1,18 @@
+# Core
+fastapi
+uvicorn[standard]
+python-dotenv
+requests
+
+# Search
+duckduckgo-search
+
+# Name extraction
+spacy
+
+# Excel / batch testing
+openpyxl
+
+# Bonus: Agentic layer (optional)
+# crewai
+# langchain
