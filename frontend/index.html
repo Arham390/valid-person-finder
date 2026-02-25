@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valid Person Finder</title>
+  <meta name="description" content="Find the person behind any company role using AI-powered public search." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+
+    <!-- ── Header ── -->
+    <header class="hero">
+      <div class="logo-icon">🔍</div>
+      <h1>Valid <span class="gradient-text">Person Finder</span></h1>
+      <p class="tagline">Enter a company and role — we'll find who's behind it.</p>
+    </header>
+
+    <!-- ── Search Form ── -->
+    <section class="card search-card" id="search-section">
+      <form id="search-form" autocomplete="off">
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="company">Company Name</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏢</span>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                placeholder="e.g. Facebook"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="designation">Designation / Role</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="designation"
+                name="designation"
+                placeholder="e.g. CEO"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span class="btn-text">Find Person</span>
+          <span class="btn-loader" hidden>
+            <span class="spinner"></span> Searching…
+          </span>
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ── Result ── -->
+    <section id="result-section" hidden>
+
+      <!-- Success card -->
+      <div class="card result-card" id="success-card" hidden>
+        <div class="result-header">
+          <div class="avatar" id="result-avatar"></div>
+          <div>
+            <h2 id="result-name"></h2>
+            <p id="result-title" class="result-subtitle"></p>
+          </div>
+          <div class="confidence-badge" id="confidence-badge"></div>
+        </div>
+
+        <div class="result-meta">
+          <div class="meta-item">
+            <span class="meta-label">Source</span>
+            <a id="result-source-url" href="#" target="_blank" rel="noopener" class="meta-value source-link"></a>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Source Type</span>
+            <span id="result-source-type" class="meta-value badge"></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Corroborating Sources</span>
+            <span id="result-source-count" class="meta-value"></span>
+          </div>
+        </div>
+
+        <div class="confidence-bar-wrap">
+          <span class="meta-label">Confidence</span>
+          <div class="confidence-bar">
+            <div class="confidence-fill" id="confidence-fill"></div>
+          </div>
+          <span id="confidence-pct"></span>
+        </div>
+
+        <!-- Agent log (collapsible) -->
+        <details class="agent-log-wrap">
+          <summary>🤖 Agent Log</summary>
+          <ol id="agent-log-list" class="agent-log"></ol>
+        </details>
+      </div>
+
+      <!-- Not-found card -->
+      <div class="card not-found-card" id="not-found-card" hidden>
+        <div class="not-found-icon">🔎</div>
+        <h3>No Result Found</h3>
+        <p id="not-found-msg"></p>
+        <p class="not-found-hint">Try a more specific designation or check the company name spelling.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
